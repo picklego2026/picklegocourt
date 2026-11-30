@@ -2,7 +2,7 @@ const J=(d,s=200,h={})=>new Response(JSON.stringify(d),{status:s,headers:{'conte
 const hash=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('pg:'+t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const DEF={name:'PickleGo Court',tagline:'Stand. Fight. Overcome.',about:'',contact:'',terms:'',payment:'',open:'6',close:'23',peakStart:'17',offRate:'300',peakRate:'350',court1:'Court 1',court2:'Court 2',amenities:'parking,cafe,rental,coaching',mapq:''};
 // LOCKED: only editable here in the code (GitHub). The admin page cannot change these.
-const LOCK={logo:'/logo.png',cover:'/cover.jpg',footer:'© 2026 PickleGo Court. Website by Queen of Art | Developer: Almira Bagro | Contact#09774673966'};
+const LOCK={owner:'MARIA SALVE G. MORENO',company:'PickleGo Court',tin:'',logo:'/logo.png',cover:'/cover.jpg',footer:'© 2026 PickleGo Court. Website by Queen of Art | Developer: Almira Bagro | Contact#09774673966'};
 const settings=async db=>{const r=await db.prepare('select k,v from settings').all();const s={...DEF};r.results.forEach(x=>s[x.k]=x.v);return {...s,...LOCK}};
 export async function onRequest({request,env}){
  const u=new URL(request.url),p=u.pathname.replace(/^\/api\//,''),m=request.method,db=env.DB;
@@ -36,9 +36,10 @@ export async function onRequest({request,env}){
   }
   if(p==='mybooking'&&m==='GET'){
    const g=parseInt((u.searchParams.get('code')||'').replace(/\D/g,''))-1000,ph=(u.searchParams.get('phone')||'').replace(/\D/g,'').slice(-10);
-   const rs=g>0&&ph.length>=7?(await db.prepare("select court,date,hour,status,phone from bookings where (id=? or grp=?) and status!='trash' order by hour,court").bind(g,g).all()).results:[];
+   const rs=g>0&&ph.length>=7?(await db.prepare("select court,date,hour,status,phone,name,ref,price,created from bookings where (id=? or grp=?) and status!='trash' order by hour,court").bind(g,g).all()).results:[];
    if(!rs.length||rs[0].phone.replace(/\D/g,'').slice(-10)!==ph)return J({error:'No booking found. Check your booking code and phone number.'},404);
-   return J({items:rs.map(r=>({court:r.court,date:r.date,hour:r.hour})),status:rs[0].status});
+   const ok=rs.every(r=>r.status==='confirmed'),cr=rs.map(r=>r.created).sort()[0]||'';
+   return J({items:rs.map(r=>({court:r.court,date:r.date,hour:r.hour,price:r.price})),status:rs[0].status,receipt:ok?{no:'R-'+String(g).padStart(6,'0'),code:'PG-'+(1000+g),name:rs[0].name,ref:rs[0].ref,total:rs.reduce((t,r)=>t+r.price,0),booked:cr.replace(' ','T')+'Z'}:null});
   }
   if(p==='logout'&&m==='POST')return J({ok:true},200,{'set-cookie':'adm=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0'});
   if(p==='login'&&m==='POST'){
