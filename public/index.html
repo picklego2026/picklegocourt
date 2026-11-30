@@ -24,7 +24,7 @@ table{width:100%;border-collapse:separate;border-spacing:0 6px}th,td.h{color:var
 <label><input type="checkbox" id="ag" style="width:auto"> I agree to the <a href="#" id="tl" style="color:var(--l)">Terms</a></label>
 <button class="go" id="bk">Book now</button><div id="ms" class="lg"></div></div></section>
 <section id="about" class="hide"><div class="pre" id="ab"></div><h3>Amenities</h3><div class="am" id="am"></div><h3>Location</h3><div id="loc"></div><h3>Contact</h3><div class="pre" id="ct"></div></section>
-<section id="mine" class="hide"><div class="box"><b>Check your booking</b><p class="lg">Enter the booking code you received and your mobile number.</p><input id="mc" placeholder="Booking code (e.g. PG-1042)"><input id="mp" placeholder="Mobile number"><button class="go" id="ck">Check status</button></div><div id="mo" class="box hide" style="white-space:pre-wrap"></div></section>
+<section id="mine" class="hide"><div class="box"><b>Check your booking</b><p class="lg">Enter the booking code you received and your mobile number.</p><input id="mc" placeholder="Booking code (e.g. PG-1042)"><input id="mp" placeholder="Mobile number"><button class="go" id="ck">Check status</button></div><div id="mo" class="box hide" style="white-space:pre-wrap"></div><button class="go hide" id="rc" style="margin-top:10px">Download receipt</button></section>
 <section id="terms" class="hide"><div class="pre" id="tm"></div><h3>Payment</h3><div class="pre" id="py2"></div><div id="qrw2" class="hide" style="text-align:center;margin:12px 0"><a href="/pay-qr.jpg" target="_blank" rel="noopener"><img id="qr2" alt="Payment QR code" style="max-width:260px;width:100%;border-radius:12px;background:#fff"></a><div style="margin-top:6px"><a href="/pay-qr.jpg" download="PickleGo-payment-QR.jpg" style="color:var(--l);font-size:13px">Save QR image</a> <span class="lg">(tap the QR to enlarge)</span></div></div></section>
 </main>
 <footer id="ft" class="lg hide" style="text-align:center;padding:24px 16px;border-top:1px solid #222;margin-top:24px"></footer>
@@ -67,11 +67,42 @@ $('#bk').onclick=async()=>{
 };
 function pop(code,s,ph,d,tot){$('#pc').textContent=code;$('#pd').textContent=d+'\n'+srt(s).map(x=>cn(x.c)+' | '+fmt(x.h)+' - '+fmt(x.h+1)).join('\n')+'\nTotal: PHP '+tot;$('#mc').value=code;$('#mp').value=ph;$('#pop').classList.remove('hide')}
 $('#po').onclick=()=>{$('#pop').classList.add('hide');tab('mine')};
-$('#ck').onclick=async()=>{const o=$('#mo');o.className='box';o.textContent='Checking...';
+let RC=null;
+const CT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc=b=>{let c=0xFFFFFFFF;for(const x of b)c=CT[(c^x)&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function dpi(u,d){const p=Math.round(d/0.0254),ch=new Uint8Array(21),v=new DataView(ch.buffer);v.setUint32(0,9);ch.set([112,72,89,115],4);v.setUint32(8,p);v.setUint32(12,p);ch[16]=1;v.setUint32(17,crc(ch.subarray(4,17)));const o=new Uint8Array(u.length+21);o.set(u.subarray(0,33));o.set(ch,33);o.set(u.subarray(33),54);return o}
+function wrapT(c,t,w){const o=[];let l='';String(t).split(' ').forEach(x=>{const n=l?l+' '+x:x;if(c.measureText(n).width>w&&l){o.push(l);l=x}else l=n});o.push(l);return o}
+function paint(c,W,d,logo,fin,H){
+ const M=56,IW=W-2*M,F='"Courier New",Courier,monospace';let y=36;
+ if(fin){c.fillStyle='#fff';c.fillRect(0,0,W,H);c.save();c.globalAlpha=.08;c.fillStyle='#000';c.font='bold 110px Arial,sans-serif';c.textAlign='center';c.translate(W/2,H/2);c.rotate(-Math.PI/6);
+  for(let j=-Math.ceil(H/170)-2;j<=Math.ceil(H/170)+2;j++)for(let i=-3;i<=3;i++)c.fillText('PickleGo',i*520+(j%2?260:0),j*170);c.restore()}
+ const T=(t,sz,wt,al,col)=>{c.font=wt+' '+sz+'px '+F;c.fillStyle=col||'#111';c.textAlign=al;wrapT(c,t,IW).forEach(l=>{y+=sz*1.35;c.fillText(l,al=='center'?W/2:al=='right'?W-M:M,y)})};
+ const D=()=>{y+=22;c.setLineDash([10,8]);c.strokeStyle='#555';c.lineWidth=2;c.beginPath();c.moveTo(M,y);c.lineTo(W-M,y);c.stroke();c.setLineDash([]);y+=8};
+ const KV=(a,b)=>{y+=10;T(a,21,'',"left",'#666');y-=4;T(b,28,'bold','left')};
+ if(logo){const r=90;c.save();c.beginPath();c.arc(W/2,y+r+4,r,0,7);c.clip();c.drawImage(logo,W/2-r,y+4,2*r,2*r);c.restore();y+=2*r+14}
+ T(d.company,46,'bold','center');T('Owner: '+d.owner,24,'','center');T('TIN: '+(d.tin||'Not yet available'),24,'','center');
+ D();T('PAYMENT RECEIPT',34,'bold','center');D();
+ KV('Receipt No.',d.no);KV('Booking Ref. No.',d.code);if(d.ref)KV('Payment Ref. No.',d.ref);KV('Name',d.name);
+ KV('Date booked',new Date(d.booked).toLocaleString('en-PH',{timeZone:'Asia/Manila',dateStyle:'medium',timeStyle:'short'}));
+ D();T('SCHEDULE',26,'bold','left');
+ d.items.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.hour-b.hour||a.court-b.court).forEach(x=>{
+  y+=8;T(new Date(x.date+'T00:00:00').toLocaleDateString('en-PH',{weekday:'short',year:'numeric',month:'short',day:'numeric'}),22,'','left','#444');
+  const l=cn(x.court)+' | '+fmt(x.hour)+' - '+fmt(x.hour+1);c.font='26px '+F;c.fillStyle='#111';c.textAlign='left';y+=26*1.35;c.fillText(l,M,y);c.textAlign='right';c.fillText('PHP '+x.price,W-M,y)});
+ D();y+=6;c.font='bold 36px '+F;c.fillStyle='#111';c.textAlign='left';y+=36*1.35;c.fillText('TOTAL',M,y);c.textAlign='right';c.fillText('PHP '+d.total,W-M,y);
+ y+=14;T('PAID - CONFIRMED',28,'bold','center','#0a7a3b');D();
+ y+=6;T('Thank you for playing at '+d.company+'!',22,'','center','#444');T(location.host,20,'','center','#777');
+ return y+56}
+async function receipt(){if(!RC)return;
+ const logo=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='/logo.png'});
+ const W=960,tmp=document.createElement('canvas');tmp.width=W;tmp.height=4000;const H=Math.ceil(paint(tmp.getContext('2d'),W,RC,logo,false));
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;paint(cv.getContext('2d'),W,RC,logo,true,H);
+ cv.toBlob(async b=>{const o=dpi(new Uint8Array(await b.arrayBuffer()),300),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o],{type:'image/png'}));a.download='PickleGo-Receipt-'+RC.code+'.png';document.body.append(a);a.click();a.remove()},'image/png')}
+$('#rc').onclick=receipt;
+$('#ck').onclick=async()=>{RC=null;$('#rc').classList.add('hide');const o=$('#mo');o.className='box';o.textContent='Checking...';
  const r=await fetch('/api/mybooking?code='+encodeURIComponent($('#mc').value)+'&phone='+encodeURIComponent($('#mp').value));const j=await r.json();
  if(!r.ok){o.textContent=j.error;o.className='box err';return}
  const t={pending:'PENDING - waiting for the venue to confirm your payment.',confirmed:'CONFIRMED - see you at the court!',cancelled:'CANCELLED - please contact the venue.'};
- o.textContent=j.items.map(x=>x.date+' | '+cn(x.court)+' | '+fmt(x.hour)+' - '+fmt(x.hour+1)).join('\n')+'\n'+t[j.status];o.className='box '+(j.status=='confirmed'?'ok':j.status=='cancelled'?'err':'')};
+ o.textContent=j.items.map(x=>x.date+' | '+cn(x.court)+' | '+fmt(x.hour)+' - '+fmt(x.hour+1)).join('\n')+'\n'+t[j.status];o.className='box '+(j.status=='confirmed'?'ok':j.status=='cancelled'?'err':'');if(j.receipt){RC={...j.receipt,items:j.items,company:S.company||'PickleGo Court',owner:S.owner||'',tin:S.tin||''};$('#rc').classList.remove('hide')}};
 const mv=n=>{const d=new Date($('#dt').value+'T00:00');d.setDate(d.getDate()+n);if(iso(d)<iso(new Date()))return;$('#dt').value=iso(d);sel=[];sum();load()};
 $('#pv').onclick=()=>mv(-1);$('#nx').onclick=()=>mv(1);$('#dt').onchange=()=>{sel=[];sum();load()};
 (async()=>{S=await (await fetch('/api/settings')).json();document.title=S.name+' - Book a Court';
