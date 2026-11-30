@@ -47,24 +47,33 @@ export async function onRequest({request,env}){
    return J({ok:true},200,{'set-cookie':'adm='+await hash(env.ADMIN_PASSWORD)+'; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=604800'});
   }
   if(!env.ADMIN_PASSWORD||!(request.headers.get('cookie')||'').includes('adm='+await hash(env.ADMIN_PASSWORD)))return J({error:'Unauthorized'},401);
+  if(p==='admin/ping')return J({ok:true});
   if(p==='admin/bookings'&&m==='GET'){
-   const st=u.searchParams.get('status')||'pending',pg=Math.max(0,+u.searchParams.get('page')||0);
-   const rows=(await db.prepare("select coalesce(grp,id) g,min(date) date,group_concat(court||'|'||hour,';') slots,name,phone,ref,sum(price) price,status from bookings where status=? group by g order by min(date) desc,min(hour) desc limit 25 offset ?").bind(st,pg*25).all()).results;
-   const counts={};(await db.prepare('select status,count(distinct coalesce(grp,id)) n from bookings group by status').all()).results.forEach(x=>counts[x.status]=x.n);
-   return J({rows,counts});
+   const q=u.searchParams,st=q.get('status')||'all',cr=+q.get('court')||0,pg=Math.max(0,+q.get('page')||0),qs=(q.get('q')||'').trim().slice(0,40),f=q.get('from')||'',t=q.get('to')||'',re=/^\d{4}-\d\d-\d\d$/;
+   const w=[],a=[];
+   if(st==='all')w.push("status!='trash'");else{w.push('status=?');a.push(st)}
+   if(cr){w.push('court=?');a.push(cr)}
+   if(re.test(f)){w.push('date>=?');a.push(f)}
+   if(re.test(t)){w.push('date<=?');a.push(t)}
+   if(qs){const isc=/^pg-?\d+$/i.test(qs),l='%'+qs+'%';w.push('(name like ? or phone like ? or ref like ?'+(isc?' or coalesce(grp,id)=?':'')+')');a.push(l,l,l);if(isc)a.push(parseInt(qs.replace(/\D/g,''))-1000)}
+   const W=w.join(' and ');
+   const rows=(await db.prepare("select coalesce(grp,id) g,min(date) date,group_concat(court||'|'||hour,';') slots,name,phone,ref,sum(price) price,status from bookings where "+W+" group by g order by min(date) desc,min(hour) desc limit 25 offset ?").bind(...a,pg*25).all()).results;
+   const kpi=await db.prepare("select count(distinct coalesce(grp,id)) bk,coalesce(sum(case when status in ('pending','confirmed') then price end),0) rev,coalesce(sum(case when status='confirmed' then price end),0) col,coalesce(sum(case when status='pending' then price end),0) outs from bookings where "+W).bind(...a).first();
+   return J({rows,kpi});
   }
-  if(p==='admin/sales'&&m==='GET'){
-   const f=u.searchParams.get('from')||'',t=u.searchParams.get('to')||'',by=u.searchParams.get('by')||'day',re=/^\d{4}-\d\d-\d\d$/;
-   if(!re.test(f)||!re.test(t)||f>t)return J({error:'Pick a valid date range.'},400);
-   const days=Math.round((Date.parse(t)-Date.parse(f))/864e5)+1;if(days>800)return J({error:'Please pick a range of up to 800 days.'},400);
-   const P=d=>d.toISOString().slice(0,10),pt=new Date(Date.parse(f)-864e5),pf=new Date(Date.parse(f)-days*864e5);
-   const ke={day:'date',week:"date(date,'weekday 0','-6 days')",month:'substr(date,1,7)'}[by]||'date',W="status='confirmed' and date between ? and ?";
-   const sm=(a,b)=>db.prepare('select coalesce(sum(price),0) rev,count(*) slots,count(distinct coalesce(grp,id)) bk from bookings where '+W).bind(a,b).first();
-   const [cur,prev,series,courts,rows]=await Promise.all([sm(f,t),sm(P(pf),P(pt)),
-    db.prepare('select '+ke+' k,sum(price) rev,count(*) slots from bookings where '+W+' group by k order by k').bind(f,t).all(),
-    db.prepare('select court,sum(price) rev,count(*) slots from bookings where '+W+' group by court').bind(f,t).all(),
-    db.prepare('select coalesce(grp,id) g,date,hour,court,name,phone,ref,price from bookings where '+W+' order by date,hour,court limit 5000').bind(f,t).all()]);
-   return J({cur,prev,days,series:series.results,courts:courts.results,rows:rows.results});
+  if(p==='admin/dashboard'&&m==='GET'){
+   const re=/^\d{4}-\d\d-\d\d$/,t=u.searchParams.get('today')||'',hr=+u.searchParams.get('h')||0;
+   if(!re.test(t))return J({error:'Bad date'},400);
+   const D=x=>new Date(x+'T00:00:00Z'),add=(x,n)=>{const d=D(x);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+   const y=add(t,-1),d6=add(t,-6),ws=add(t,-((D(t).getUTCDay()+6)%7)),we=add(ws,6),mp=t.slice(0,7),st=await settings(db),act="status in ('pending','confirmed')";
+   const [days,wk,courts,pend,cust,comp]=await Promise.all([
+    db.prepare("select date,status,count(*) slots,count(distinct coalesce(grp,id)) bk,sum(price) rev from bookings where date between ? and ? and "+act+" group by date,status").bind(d6,t).all(),
+    db.prepare("select coalesce(sum(price),0) rev from bookings where status='confirmed' and date between ? and ?").bind(ws,we).first(),
+    db.prepare("select court,count(*) slots,count(distinct coalesce(grp,id)) bk,coalesce(sum(case when status='confirmed' then price end),0) rev from bookings where date between ? and ? and "+act+" group by court").bind(ws,we).all(),
+    db.prepare("select count(distinct coalesce(grp,id)) n,coalesce(sum(price),0) amt from bookings where status='pending'").first(),
+    db.prepare("select count(distinct phone) n from bookings where "+act+" and substr(date,1,7)=?").bind(mp).first(),
+    db.prepare("select count(*) n from bookings where status='confirmed' and substr(date,1,7)=? and (date<? or (date=? and hour<?))").bind(mp,t,t,hr).first()]);
+   return J({days:days.results,week:wk.rev,courts:courts.results,pending:pend,customers:cust.n,completed:comp.n,y,d6,open:+st.open,close:+st.close});
   }
   if(p==='admin/today'&&m==='GET'){
    const d=u.searchParams.get('date')||'';if(!/^\d{4}-\d\d-\d\d$/.test(d))return J({error:'Bad date'},400);
