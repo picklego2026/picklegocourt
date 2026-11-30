@@ -1,23 +1,67 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PickleGo Admin</title>
 <link rel="icon" type="image/png" href="/logo.png"><link rel="apple-touch-icon" href="/logo.png">
 <style>
-:root{--c:#161616;--l:#b6f000;--m:#999}*{box-sizing:border-box}
-body{margin:0;font:15px system-ui,sans-serif;background:#0b0b0b;color:#eee}main{max-width:960px;margin:auto;padding:16px}
-input,textarea,select{width:100%;background:var(--c);color:#eee;border:1px solid #333;padding:10px;border-radius:8px;font:inherit;margin:4px 0 12px}
+:root{--c:#111a2e;--l:#b6f000;--m:#8b97ad;--bd:#1d2942}*{box-sizing:border-box}
+body{margin:0;font:15px system-ui,sans-serif;background:#0a0e1a;color:#eee}main{max-width:1040px;margin:auto;padding:16px}
+input,textarea,select{width:100%;background:var(--c);color:#eee;border:1px solid #2a3858;padding:10px;border-radius:10px;font:inherit;margin:4px 0 12px}
 label{color:var(--m);font-size:13px}.go,.sm{border:0;border-radius:999px;background:var(--l);color:#000;font-weight:700;cursor:pointer;padding:10px 18px}
-.sm{padding:6px 12px;font-size:12px;margin-right:4px}.sm:disabled{opacity:.4;cursor:default}.x{background:#ff6b6b}.g{background:#333;color:#eee}.card{background:var(--c);border:1px solid #333;border-radius:12px;padding:14px;margin-bottom:12px}
-table{width:100%;border-collapse:collapse;font-size:13px}td:nth-child(3){white-space:normal;min-width:190px}td,th{padding:6px;border-bottom:1px solid #2a2a2a;text-align:left;white-space:nowrap}#lg{max-width:400px;margin:10vh auto 0;text-align:center;padding:26px 22px}#lg .pwb input{text-align:left}#lg .go{width:100%}.alogo{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #222;background:#0b0b0b;margin-bottom:10px}.hide{display:none}#ad h2{text-align:center}#tb{text-align:center}#sv,#xl{display:block;margin:12px auto}#so{display:block;text-align:center}.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.fr{display:flex;justify-content:center;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.dt{width:auto;margin:0}.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}.kc{background:var(--c);border:1px solid #333;border-radius:12px;padding:14px}.chart{display:flex;align-items:flex-end;gap:2px;height:170px;margin:10px 0}.bar{flex:1;min-width:2px;border-radius:3px 3px 0 0}.pwb{position:relative}.pwb input{padding-right:48px;margin-bottom:12px}.eye{position:absolute;right:8px;top:9px;background:none;border:0;color:#bbb;cursor:pointer;padding:4px}#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#ff6b6b;color:#000;font-weight:700;padding:12px 20px;border-radius:12px;z-index:9;box-shadow:0 6px 20px #000a}
+.sm{padding:6px 12px;font-size:12px;margin-right:4px;text-decoration:none;display:inline-block}.sm:disabled{opacity:.4;cursor:default}.x{background:#ff6b6b}.g{background:#1d2942;color:#dbe4f5}
+.card{background:var(--c);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}th{color:var(--m);font-weight:600}td:nth-child(3){white-space:normal;min-width:170px}
+.hide{display:none}h2{margin:10px 0 12px}.cen{text-align:center}.fr{display:flex;justify-content:center;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.dt{width:auto;margin:0}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}.kc{background:var(--c);border:1px solid var(--bd);border-radius:16px;padding:16px}
+.kl{color:var(--m);font-size:12px;letter-spacing:.06em;text-transform:uppercase}.kv{font-size:26px;font-weight:800;margin:6px 0 2px}.ks{font-size:12px}
+.pb{height:6px;background:#1d2942;border-radius:9px;overflow:hidden;margin-top:8px}.pb i{display:block;height:100%;background:var(--l)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:12px}.two .card{margin:0}
+.chart{display:flex;align-items:flex-end;gap:6px;height:190px;margin:12px 0}.col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;min-width:2px}.col .bar{width:100%;border-radius:4px 4px 0 0}.bl{font-size:10px;color:var(--m);text-align:center;margin-top:4px;height:14px;white-space:nowrap;overflow:hidden}
+.badge{padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700}.qa{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.crt{display:flex;align-items:center;gap:10px;margin:12px 0}.crt .n{width:24px;height:24px;border-radius:50%;background:#1d2942;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+#lg{max-width:400px;margin:10vh auto 0;text-align:center;padding:26px 22px}#lg .pwb input{text-align:left}#lg .go{width:100%}
+.alogo{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #222;background:#0b0b0b;margin-bottom:10px}
+.pwb{position:relative}.pwb input{padding-right:48px;margin-bottom:12px}.eye{position:absolute;right:8px;top:9px;background:none;border:0;color:#bbb;cursor:pointer;padding:4px}
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);color:#000;font-weight:700;padding:12px 20px;border-radius:12px;z-index:9;box-shadow:0 6px 20px #000a}
+#nv{display:flex;gap:8px;margin:6px 0 14px;flex-wrap:wrap;justify-content:center}#sv,#xl{display:block;margin:12px auto}#so{display:block;text-align:center}
 </style></head><body><main>
 <div id="toast" class="hide"></div>
-<div id="lg" class="card"><img src="/logo.png" class="alogo" alt="" onerror="this.style.display='none'"><h2 style="margin:0 0 4px">Welcome to PickleGo Court</h2><div style="color:var(--l);font-weight:700;margin-bottom:6px">Admin Login</div><p style="color:var(--m);font-size:13px;line-height:1.5;margin:0 0 16px">This page is for admin use only. Editing the website and managing bookings is done here. Please enter your admin password to continue.</p><div class="pwb"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><button type="button" class="eye" id="ey" title="Show or hide password"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><path id="sl" class="hide" d="M3 3l18 18"/></svg></button></div><button class="go" id="li">Log in</button> <span id="le" style="color:#ff6b6b"></span><div style="margin-top:14px;font-size:12px;color:var(--m)">Are you a customer? <a href="/" style="color:var(--l)">Go to the booking page</a></div></div>
-<div id="ad" class="hide"><div id="nv" style="display:flex;gap:8px;margin:6px 0 14px;flex-wrap:wrap;justify-content:center"><button class="go" data-v="pb">Bookings</button><button class="go g" data-v="pt">Today</button><button class="go g" data-v="pl">Sales</button><button class="go g" data-v="pm">Promotions</button><button class="go g" data-v="ps">Venue settings</button><button class="go g" id="lo">Log out</button></div>
-<div id="ps" class="hide"><h2>Venue settings</h2><div class="card" id="fm"></div><button class="go" id="sv">Save changes</button> <span id="so"></span></div>
+<div id="lg" class="card"><img src="/logo.png" class="alogo" alt="" onerror="this.style.display='none'"><h2 style="margin:0 0 4px">Welcome to PickleGo Court</h2><div style="color:var(--l);font-weight:700;margin-bottom:6px">Admin Login</div><p style="color:var(--m);font-size:13px;line-height:1.5;margin:0 0 16px">This page is for admin use only. Editing the website and managing bookings is done here. Please enter your admin password to continue.</p>
+<div class="pwb"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><button type="button" class="eye" id="ey" title="Show or hide password"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><path id="sl" class="hide" d="M3 3l18 18"/></svg></button></div>
+<button class="go" id="li">Log in</button><div style="margin-top:14px;font-size:12px;color:var(--m)">Are you a customer? <a href="/" style="color:var(--l)">Go to the booking page</a></div></div>
+<div id="ad" class="hide">
+<div id="nv"><button class="go" data-v="pd">Dashboard</button><button class="go g" data-v="pb">Bookings</button><button class="go g" data-v="pt">Today</button><button class="go g" data-v="pl">Sales</button><button class="go g" data-v="pm">Promotions</button><button class="go g" data-v="ps">Venue settings</button><button class="go g" id="lo">Log out</button></div>
+
+<div id="pd"><h2>Dashboard</h2>
+<div class="qa"><a class="sm" href="/" target="_blank" rel="noopener" style="padding:9px 16px">View booking page</a><button class="sm g" data-go="pb" style="padding:9px 16px">Bookings</button><button class="sm g" data-go="pt" style="padding:9px 16px">Today's schedule</button><button class="sm g" data-go="pl" style="padding:9px 16px">Sales report</button><button class="sm g" data-go="ps" style="padding:9px 16px">Settings</button></div>
+<div class="kp" id="dk1"></div><div class="kp" id="dk2"></div>
+<div class="two"><div class="card"><b>Revenue trend</b><div class="ks" style="color:var(--m)">Last 7 days (confirmed bookings)</div><div class="chart" id="dch"></div></div>
+<div class="card"><b>Court performance</b><div class="ks" style="color:var(--m)">This week (Monday to Sunday)</div><div id="dcp"></div></div></div></div>
+
+<div id="pb" class="hide"><h2>Bookings</h2>
+<div class="card"><div class="g2"><div style="grid-column:span 2"><input id="bq" placeholder="Search name, phone, reference, or code (PG-1042)..." style="margin:0"></div>
+<select id="bc" style="margin:0"><option value="0">All courts</option><option value="1">Court 1</option><option value="2">Court 2</option></select>
+<select id="bd" style="margin:0"><option value="recent">Recent &amp; upcoming</option><option value="today">Today</option><option value="upcoming">Upcoming</option><option value="week">This week</option><option value="month">This month</option><option value="all">All dates</option></select></div>
+<div class="fr" style="margin:12px 0 0;justify-content:flex-start"><select id="bs" style="width:auto;margin:0"><option value="all">All statuses</option><option value="pending">Pending (unpaid)</option><option value="confirmed">Confirmed (paid)</option><option value="cancelled">Cancelled</option><option value="trash">Trash</option></select>
+<span id="seg"><button class="sm g" data-s="all">All</button><button class="sm g" data-s="confirmed">Paid</button><button class="sm g" data-s="pending">Unpaid</button></span><a class="sm" href="/api/admin/export" style="margin-left:auto">Export CSV</a></div></div>
+<div class="kp" id="bk"></div>
+<div class="card" style="overflow:auto"><table id="bt"></table></div>
+<div class="fr"><button class="sm" id="pv">Previous</button><span id="pg" style="color:var(--m);font-size:13px"></span><button class="sm" id="nx">Next</button></div></div>
+
 <div id="pt" class="hide"><h2>Today</h2>
 <div class="card"><div class="fr"><button class="sm" id="tp">&lt;</button><input type="date" id="td" class="dt"><button class="sm" id="tn">&gt;</button><button class="sm g" id="tt">Today</button></div></div>
-<div class="card" style="overflow:auto"><table id="tbl"></table></div>
-<div class="card" id="tsum" style="font-size:13px;text-align:center"></div></div>
+<div class="card" style="overflow:auto"><table id="tbl"></table></div><div class="card cen" id="tsum" style="font-size:13px"></div></div>
+
+<div id="pl" class="hide"><h2>Sales</h2>
+<div class="card"><div class="fr"><label>From</label><input type="date" id="sf" class="dt"><label>To</label><input type="date" id="st" class="dt"></div>
+<div class="fr" id="qk"><button class="sm g" data-q="today">Today</button><button class="sm g" data-q="week">This week</button><button class="sm g" data-q="month">This month</button><button class="sm g" data-q="30">Last 30 days</button><button class="sm g" data-q="year">This year</button></div>
+<div class="fr" id="by"><label>View by</label><button class="sm" data-by="day">Day</button><button class="sm g" data-by="week">Week</button><button class="sm g" data-by="month">Month</button></div></div>
+<div class="kp" id="kp"></div>
+<div class="card"><b>Sales trend</b> <span id="cl" style="color:var(--m);font-size:12px"></span><div class="chart" id="ch"></div><div style="color:var(--m);font-size:12px">Green = up from the previous period, red = down. Only confirmed bookings count as sales.</div></div>
+<div class="two"><div class="card"><b>Sales by court</b><div id="cs"></div></div><div class="card"><b>Peak vs regular hours</b><div id="pks"></div></div></div>
+<div class="card" style="overflow:auto"><table id="stb"></table></div>
+<button class="go" id="xl">Download Excel file</button></div>
+
 <div id="pm" class="hide"><h2>Promotions</h2>
-<p style="color:var(--m);font-size:13px;text-align:center;margin-top:0">A promo replaces the normal price for the court, dates, and hours you choose. Customers see it on the booking calendar.</p>
+<p class="cen" style="color:var(--m);font-size:13px;margin-top:0">A promo replaces the normal price for the court, dates, and hours you choose. Customers see it on the booking calendar.</p>
 <div class="card"><b>Create a promo</b><div class="g2" style="margin-top:8px">
 <div><label>Promo name</label><input id="pr_n" placeholder="e.g. Weekday morning promo"></div>
 <div><label>Court</label><select id="pr_c"><option value="0">Both courts</option><option value="1">Court 1</option><option value="2">Court 2</option></select></div>
@@ -26,44 +70,67 @@ table{width:100%;border-collapse:collapse;font-size:13px}td:nth-child(3){white-s
 <div><label>Promo rate per hour (PHP)</label><input type="number" min="0" id="pr_r"></div></div>
 <button class="go" id="pr_go" style="margin-top:6px">Create promo</button></div>
 <div class="card" style="overflow:auto"><table id="prt"></table></div></div>
-<div id="pl" class="hide"><h2>Sales</h2>
-<div class="card"><div class="fr"><label>From</label><input type="date" id="sf" class="dt"><label>To</label><input type="date" id="st" class="dt"></div>
-<div class="fr" id="qk"><button class="sm g" data-q="today">Today</button><button class="sm g" data-q="week">This week</button><button class="sm g" data-q="month">This month</button><button class="sm g" data-q="30">Last 30 days</button><button class="sm g" data-q="year">This year</button></div>
-<div class="fr" id="by"><label>View by</label><button class="sm" data-by="day">Day</button><button class="sm g" data-by="week">Week</button><button class="sm g" data-by="month">Month</button></div></div>
-<div class="kp" id="kp"></div>
-<div class="card"><b>Sales trend</b> <span id="cl" style="color:#999;font-size:12px"></span><div class="chart" id="ch"></div><div style="color:#999;font-size:12px">Green = up from the previous period, red = down. Only confirmed bookings count as sales.</div></div>
-<div class="card" style="overflow:auto"><table id="stb"></table></div>
-<div class="card" id="cs" style="font-size:13px"></div>
-<button class="go" id="xl">Download Excel file</button></div>
-<div id="pb"><h2>Bookings</h2><div id="tb" style="margin-bottom:10px"></div>
-<div class="card" style="overflow:auto"><table id="bt"></table></div>
-<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center"><button class="sm" id="pv">Previous</button><span id="pg" style="color:var(--m);font-size:13px"></span><button class="sm" id="nx">Next</button><a class="sm" style="text-decoration:none" href="/api/admin/export">Download Excel file</a></div></div></div>
+
+<div id="ps" class="hide"><h2>Venue settings</h2><div class="card" id="fm"></div><button class="go" id="sv">Save changes</button><span id="so"></span></div>
+</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
-const $=s=>document.querySelector(s);
-const F=[['name','Venue name'],['tagline','Tagline'],['about','About (text)',1],['contact','Contact details (phone, address, links)',1],['mapq','Map pin: latitude,longitude (right-click the spot in Google Maps and copy the numbers) or an address'],['terms','Terms & conditions',1],['payment','Payment instructions (e.g. GCash name and number)',1],['open','Opening hour (24h, e.g. 6)'],['close','Closing hour (24h, e.g. 23)'],['peakStart','Peak starts at hour (24h, e.g. 17)'],['offRate','Regular rate per hour (PHP)'],['peakRate','Peak rate per hour (PHP)'],['court1','Court 1 name'],['court2','Court 2 name']];
-const AM=[['parking','Parking'],['wifi','WiFi'],['shower','Shower'],['locker','Locker'],['proshop','Pro Shop'],['cafe','Cafe'],['aircon','Air Conditioning'],['accessible','Wheelchair Accessible'],['rental','Equipment Rental'],['coaching','Coaching']];
-const TABS=[['pending','Pending'],['confirmed','Confirmed'],['cancelled','Cancelled'],['trash','Trash']];
-const ACT={pending:[['Confirm','confirmed'],['Cancel','cancelled'],['Trash','trash']],confirmed:[['Cancel','cancelled'],['Trash','trash']],cancelled:[['Re-open','pending'],['Trash','trash']],trash:[['Restore','cancelled'],['Delete forever','del']]};
-let tab='pending',pg=0,cnt={};
-const api=(p,b)=>fetch('/api/'+p,b?{method:'POST',body:JSON.stringify(b)}:{});
-async function loadB(){
- const r=await api('admin/bookings?status='+tab+'&page='+pg);if(r.status==401)return false;
- const j=await r.json();cnt=j.counts;
- if(!j.rows.length&&pg>0){pg--;return loadB()}
- tabs();rows(j.rows);const n=cnt[tab]||0;
- $('#pg').textContent=n?'Page '+(pg+1)+' of '+Math.ceil(n/25)+' ('+n+' bookings)':'No bookings here';
- $('#pv').disabled=pg==0;$('#nx').disabled=(pg+1)*25>=n;return true}
-function tabs(){const t=$('#tb');t.innerHTML='';TABS.forEach(([k,n])=>{const b=document.createElement('button');b.className='sm'+(k==tab?'':' g');b.textContent=n+' ('+(cnt[k]||0)+')';b.onclick=()=>{tab=k;pg=0;loadB()};t.append(b)})}
-function rows(L){const t=$('#bt');t.innerHTML='<tr><th>Code</th><th>Date</th><th>Slots</th><th>Name</th><th>Phone</th><th>Ref</th><th>PHP</th><th></th></tr>';
- L.forEach(b=>{const tr=document.createElement('tr');['PG-'+(1000+b.g),b.date,b.slots.split(';').map(x=>x.split('|').map(Number)).sort((p,q)=>p[1]-q[1]||p[0]-q[0]).map(([c,h])=>'Court '+c+' '+h+':00').join('; '),b.name,b.phone,b.ref,b.price].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});
-  const a=document.createElement('td');ACT[tab].forEach(([n,s])=>{const x=document.createElement('button');x.className='sm'+(s=='cancelled'||s=='trash'||s=='del'?' x':'');x.textContent=n;
-   x.onclick=async()=>{if(s=='del'){if(!confirm('Delete forever? This cannot be undone.'))return;await api('admin/delete',{id:b.g})}
-    else{const r=await api('admin/booking',{id:b.g,status:s});if(!r.ok)alert((await r.json()).error)}loadB()};a.append(x)});tr.append(a);t.append(tr)})}
-$('#pv').onclick=()=>{pg--;loadB()};$('#nx').onclick=()=>{pg++;loadB()};
+const $=s=>document.querySelector(s),api=(p,b)=>fetch('/api/'+p,b?{method:'POST',body:JSON.stringify(b)}:{});
+const fm=n=>'PHP '+Math.round(n||0).toLocaleString('en-US'),LD=d=>d.toLocaleDateString('en-CA');
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.style.cssText=c;return e};
+const chg=(c,p)=>{if(!p)return c?'\u25B2 new':'-';const x=(c-p)/p*100;return(x>0?'\u25B2 +':x<0?'\u25BC ':'= ')+Math.abs(x).toFixed(1)+'%'},cc=(c,p)=>c>p?'#4ade80':c<p?'#ff6b6b':'#8b97ad';
+const addD=(s,n)=>{const x=new Date(s+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+function toast(t,ok){const e=$('#toast');e.textContent=t;e.style.background=ok?'#4ade80':'#ff6b6b';e.classList.remove('hide');clearTimeout(window.tt);window.tt=setTimeout(()=>e.classList.add('hide'),3500)}
+function kc(label,val,sub,col,bar){const c=el('div',null);c.className='kc';const l=el('div',label);l.className='kl';const v=el('div',val);v.className='kv';const s=el('div',sub,'color:'+(col||'#8b97ad'));s.className='ks';c.append(l,v,s);if(bar!=null){const b=el('div');b.className='pb';const i=el('i');i.style.width=Math.min(100,bar)+'%';b.append(i);c.append(b)}return c}
+function bars(box,items,lab){box.innerHTML='';const mx=Math.max(1,...items.map(i=>i.v));items.forEach(i=>{const c=el('div');c.className='col';const b=el('div');b.className='bar';b.title=i.t;b.style.height='calc((100% - '+(lab?18:0)+'px)*'+(i.v/mx)+' + 2px)';b.style.background=i.c;c.append(b);if(lab){const l=el('div',i.l);l.className='bl';c.append(l)}box.append(c)})}
+function row(tb,vals){const tr=el('tr');vals.forEach(v=>tr.append(el('td',v)));tb.append(tr);return tr}
+let SS=null;
+// ---------- Dashboard ----------
+async function loadD(){const n=new Date(),t=LD(n),r=await api('admin/dashboard?today='+t+'&h='+n.getHours());if(!r.ok){toast('Could not load the dashboard.');return}const d=await r.json();
+ const day=dt=>d.days.filter(x=>x.date==dt).reduce((a,x)=>{a.slots+=x.slots;a.bk+=x.bk;if(x.status=='confirmed')a.rev+=x.rev;return a},{slots:0,bk:0,rev:0});
+ const T=day(t),Y=day(d.y),tot=2*Math.max(1,d.close-d.open),occ=Math.round(T.slots/tot*100);
+ const k1=$('#dk1'),k2=$('#dk2');k1.innerHTML='';k2.innerHTML='';
+ k1.append(kc("Today's bookings",T.bk,chg(T.bk,Y.bk)+' vs yesterday',cc(T.bk,Y.bk)),kc("Today's revenue",fm(T.rev),chg(T.rev,Y.rev)+' vs yesterday',cc(T.rev,Y.rev)),kc('Occupancy rate',occ+'%',T.slots+' of '+tot+' hours booked',null,occ),kc('Active customers',d.customers,'this month'));
+ const pc=kc('Pending payments',fm(d.pending.amt),d.pending.n+' booking(s) to confirm - tap to review','#ffb84d');pc.style.cursor='pointer';pc.onclick=()=>{$('#bs').value='pending';$('#bd').value='all';segSync();bp=0;view('pb')};
+ k2.append(pc,kc('Completed sessions',d.completed,'hours played this month'),kc('This week',fm(d.week),'confirmed revenue'));
+ const it=[];for(let i=0;i<7;i++){const dt=addD(d.d6,i),v=day(dt).rev,pv=i?it[i-1].v:0;it.push({v,t:dt+': '+fm(v),c:!i||v>pv?'#b6f000':v<pv?'#ff6b6b':'#556',l:new Date(dt+'T00:00:00Z').toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'})})}
+ bars($('#dch'),it,true);
+ const cp=$('#dcp');cp.innerHTML='';const th=Math.max(1,d.courts.reduce((s,x)=>s+x.slots,0));
+ [1,2].forEach(c=>{const x=d.courts.find(z=>z.court==c)||{slots:0,bk:0,rev:0},pc2=Math.round(x.slots/th*100),w=el('div');w.className='crt';
+  const nm=el('div',c);nm.className='n';const mid=el('div',null,'flex:1'),top=el('div',(c==1?SS.court1:SS.court2)),sb=el('div',x.bk+' booking(s) \u00B7 '+x.slots+'h \u00B7 '+pc2+'%','font-size:12px;color:#8b97ad'),b=el('div');b.className='pb';const i=el('i');i.style.width=pc2+'%';b.append(i);mid.append(top,sb,b);w.append(nm,mid,el('b',fm(x.rev)));cp.append(w)})}
+// ---------- Bookings ----------
+let bp=0,bTm;const ACT={pending:[['Confirm','confirmed'],['Cancel','cancelled'],['Trash','trash']],confirmed:[['Cancel','cancelled'],['Trash','trash']],cancelled:[['Re-open','pending'],['Trash','trash']],trash:[['Restore','cancelled'],['Delete forever','del']]};
+const BC={pending:['#ffb84d','#3a2a05'],confirmed:['#4ade80','#06301b'],cancelled:['#ff6b6b','#3a0d0d'],trash:['#8b97ad','#1d2942']};
+function segSync(){document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('g',b.dataset.s!=$('#bs').value))}
+function drange(){const t=new Date(),k=$('#bd').value,a=new Date(t);
+ if(k=='today')return[LD(t),LD(t)];if(k=='upcoming')return[LD(t),''];if(k=='recent'){a.setDate(t.getDate()-7);return[LD(a),'']}
+ if(k=='week'){a.setDate(t.getDate()-((t.getDay()+6)%7));const b=new Date(a);b.setDate(a.getDate()+6);return[LD(a),LD(b)]}
+ if(k=='month')return[LD(new Date(t.getFullYear(),t.getMonth(),1)),LD(new Date(t.getFullYear(),t.getMonth()+1,0))];return['','']}
+async function loadB(){const[f,t]=drange(),r=await api('admin/bookings?status='+$('#bs').value+'&court='+$('#bc').value+'&from='+f+'&to='+t+'&page='+bp+'&q='+encodeURIComponent($('#bq').value));
+ if(!r.ok){toast('Could not load bookings.');return}const j=await r.json();if(!j.rows.length&&bp>0){bp--;return loadB()}
+ const k=$('#bk');k.innerHTML='';k.append(kc('Bookings',j.kpi.bk,'in this list'),kc('Revenue',fm(j.kpi.rev),'confirmed + pending'),kc('Collected',fm(j.kpi.col),'confirmed (paid)','#4ade80'),kc('Outstanding',fm(j.kpi.outs),'pending (unpaid)','#ffb84d'));
+ const tb=$('#bt');tb.innerHTML='<tr><th>Code</th><th>Date</th><th>Slots</th><th>Name</th><th>Phone</th><th>Ref</th><th>PHP</th><th>Status</th><th></th></tr>';
+ j.rows.forEach(b=>{const sl=b.slots.split(';').map(x=>x.split('|').map(Number)).sort((p,q)=>p[1]-q[1]||p[0]-q[0]).map(([c,h])=>'Court '+c+' '+h+':00').join('; ');
+  const tr=row(tb,['PG-'+(1000+b.g),b.date,sl,b.name,b.phone,b.ref,b.price]);const st=el('td'),bd=el('span',b.status);bd.className='badge';bd.style.cssText='color:'+BC[b.status][0]+';background:'+BC[b.status][1];st.append(bd);tr.append(st);
+  const a=el('td');ACT[b.status].forEach(([n,s])=>{const x=el('button',n);x.className='sm'+(s=='cancelled'||s=='trash'||s=='del'?' x':'');
+   x.onclick=async()=>{if(s=='del'){if(!confirm('Delete forever? This cannot be undone.'))return;await api('admin/delete',{id:b.g})}else{const q=await api('admin/booking',{id:b.g,status:s});if(!q.ok)alert((await q.json()).error)}loadB()};a.append(x)});tr.append(a)});
+ if(!j.rows.length){const tr=el('tr'),td=el('td','No bookings found.','color:#8b97ad');td.colSpan=9;tr.append(td);tb.append(tr)}
+ const pgs=Math.max(1,Math.ceil(j.kpi.bk/25));$('#pg').textContent='Page '+(bp+1)+' of '+pgs+' ('+j.kpi.bk+' bookings)';$('#pv').disabled=bp==0;$('#nx').disabled=bp+1>=pgs}
+$('#pv').onclick=()=>{bp--;loadB()};$('#nx').onclick=()=>{bp++;loadB()};
+['bc','bd','bs'].forEach(i=>$('#'+i).onchange=()=>{bp=0;segSync();loadB()});
+$('#bq').oninput=()=>{clearTimeout(bTm);bTm=setTimeout(()=>{bp=0;loadB()},300)};
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{$('#bs').value=b.dataset.s;bp=0;segSync();loadB()});
+// ---------- Today ----------
+async function loadT(){const d=$('#td').value;if(!d||!SS)return;const r=await api('admin/today?date='+d);if(!r.ok){toast('Could not load the schedule.');return}const L=await r.json();
+ const t=$('#tbl');t.innerHTML='';const hr=el('tr');['Time',SS.court1,SS.court2].forEach(v=>hr.append(el('th',v)));t.append(hr);
+ for(let h=+SS.open;h<+SS.close;h++){const tr=el('tr');tr.append(el('td',h+':00 - '+(h+1)+':00'));
+  [1,2].forEach(c=>{const b=L.find(x=>x.court==c&&x.hour==h),td=b?el('td',b.name+' ('+b.phone+') - '+b.status,'white-space:normal;color:'+(b.status=='confirmed'?'#4ade80':'#ffb84d')):el('td','open','color:#556');tr.append(td)});t.append(tr)}
+ const cf=L.filter(x=>x.status=='confirmed'),pd=L.filter(x=>x.status=='pending');
+ $('#tsum').textContent='Confirmed: '+cf.length+' hour(s), '+fm(cf.reduce((s,x)=>s+x.price,0))+'     |     Pending: '+pd.length+' hour(s)'}
+const sh=n=>{const d=new Date($('#td').value+'T00:00');d.setDate(d.getDate()+n);$('#td').value=LD(d);loadT()};
+$('#tp').onclick=()=>sh(-1);$('#tn').onclick=()=>sh(1);$('#tt').onclick=()=>{$('#td').value=LD(new Date());loadT()};$('#td').onchange=loadT;
+// ---------- Sales ----------
 let by='day',SD=null,AR=[],sInit=false;
-const fm=n=>'PHP '+Math.round(n).toLocaleString('en-US'),LD=d=>d.toLocaleDateString('en-CA');
-const chg=(c,p)=>{if(!p)return c?'\u25B2 new':'-';const x=(c-p)/p*100;return (x>0?'\u25B2 +':x<0?'\u25BC ':'= ')+Math.abs(x).toFixed(1)+'%'},cc=(c,p)=>c>p?'#4ade80':c<p?'#ff6b6b':'#999';
 function keys(f,t,b){const o=[];let d=new Date(f+'T00:00Z');const e=new Date(t+'T00:00Z');if(b=='week')d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));if(b=='month')d.setUTCDate(1);
  while(d<=e){o.push(d.toISOString().slice(0,b=='month'?7:10));if(b=='day')d.setUTCDate(d.getUTCDate()+1);else if(b=='week')d.setUTCDate(d.getUTCDate()+7);else d.setUTCMonth(d.getUTCMonth()+1)}return o}
 function rng(k){const t=new Date(),y=t.getFullYear(),m=t.getMonth();let a,b;
@@ -71,20 +138,20 @@ function rng(k){const t=new Date(),y=t.getFullYear(),m=t.getMonth();let a,b;
  else if(k=='month'){a=new Date(y,m,1);b=new Date(y,m+1,0)}else if(k=='30'){b=t;a=new Date(t);a.setDate(t.getDate()-29)}else{a=new Date(y,0,1);b=new Date(y,11,31)}
  $('#sf').value=LD(a);$('#st').value=LD(b);loadS()}
 function initS(){if(sInit)return;sInit=true;rng('month')}
-async function loadS(){const f=$('#sf').value,t=$('#st').value;if(!f||!t)return;
- const r=await api('admin/sales?from='+f+'&to='+t+'&by='+by);if(!r.ok){toast((await r.json()).error||'Error');return}SD=await r.json();renderS()}
+async function loadS(){const f=$('#sf').value,t=$('#st').value;if(!f||!t)return;const r=await api('admin/sales?from='+f+'&to='+t+'&by='+by);if(!r.ok){toast((await r.json()).error||'Error');return}SD=await r.json();renderS()}
+function share(box,items,tot){box.innerHTML='';items.forEach(([n,v,sub])=>{const p=tot?Math.round(v/tot*100):0,w=el('div',null,'margin:12px 0'),h=el('div',null,'display:flex;justify-content:space-between;font-size:13px');h.append(el('span',n),el('b',fm(v)));const b=el('div');b.className='pb';const i=el('i');i.style.width=p+'%';b.append(i);w.append(h,el('div',sub+' \u00B7 '+p+'%','font-size:12px;color:#8b97ad'),b);box.append(w)})}
 function renderS(){const d=SD,f=$('#sf').value,t=$('#st').value,m={};d.series.forEach(x=>m[x.k]=x);
  AR=keys(f,t,by).map(k=>({k,rev:m[k]?m[k].rev:0,slots:m[k]?m[k].slots:0}));
- const kp=$('#kp');kp.innerHTML='';
- [['Total sales',fm(d.cur.rev),chg(d.cur.rev,d.prev.rev)+' vs previous '+d.days+' day(s)',cc(d.cur.rev,d.prev.rev)],['Bookings',d.cur.bk,chg(d.cur.bk,d.prev.bk),cc(d.cur.bk,d.prev.bk)],['Hours booked',d.cur.slots,chg(d.cur.slots,d.prev.slots),cc(d.cur.slots,d.prev.slots)]].forEach(([a,b,c,col])=>{
-  const e=document.createElement('div');e.className='kc';const l=document.createElement('div');l.textContent=a;l.style.color='#999';const v=document.createElement('div');v.textContent=b;v.style.cssText='font-size:22px;font-weight:800';const s=document.createElement('div');s.textContent=c;s.style.cssText='font-size:12px;color:'+col;e.append(l,v,s);kp.append(e)});
- const ch=$('#ch');ch.innerHTML='';const mx=Math.max(1,...AR.map(x=>x.rev));
- AR.forEach((x,i)=>{const b=document.createElement('div');b.className='bar';b.title=x.k+': '+fm(x.rev);b.style.height=Math.max(2,x.rev/mx*100)+'%';b.style.background=!i||x.rev>AR[i-1].rev?'#b6f000':x.rev<AR[i-1].rev?'#ff6b6b':'#555';ch.append(b)});
+ const kp=$('#kp');kp.innerHTML='';const av=d.cur.bk?d.cur.rev/d.cur.bk:0,pav=d.prev.bk?d.prev.rev/d.prev.bk:0;
+ kp.append(kc('Total sales',fm(d.cur.rev),chg(d.cur.rev,d.prev.rev)+' vs previous '+d.days+' day(s)',cc(d.cur.rev,d.prev.rev)),kc('Bookings',d.cur.bk,chg(d.cur.bk,d.prev.bk),cc(d.cur.bk,d.prev.bk)),kc('Hours booked',d.cur.slots,chg(d.cur.slots,d.prev.slots),cc(d.cur.slots,d.prev.slots)),kc('Avg. per booking',fm(av),chg(av,pav),cc(av,pav)));
+ bars($('#ch'),AR.map((x,i)=>({v:x.rev,t:x.k+': '+fm(x.rev),c:!i||x.rev>AR[i-1].rev?'#b6f000':x.rev<AR[i-1].rev?'#ff6b6b':'#556',l:x.k.slice(by=='month'?2:5)})),AR.length<=16);
  $('#cl').textContent=AR.length?AR[0].k+'  to  '+AR[AR.length-1].k:'';
+ share($('#cs'),[1,2].map(c=>{const x=d.courts.find(z=>z.court==c)||{rev:0,slots:0};return[c==1?SS.court1:SS.court2,x.rev,x.slots+' hrs']}),d.cur.rev);
+ const pk=d.rows.filter(r=>r.hour>=+SS.peakStart),rg=d.rows.filter(r=>r.hour<+SS.peakStart),sm=a=>a.reduce((s,r)=>s+r.price,0);
+ share($('#pks'),[['Regular hours',sm(rg),rg.length+' hrs'],['Peak hours',sm(pk),pk.length+' hrs']],d.cur.rev);
  const tb=$('#stb');tb.innerHTML='<tr><th>'+(by=='week'?'Week starting (Mon)':by=='month'?'Month':'Date')+'</th><th>Hours booked</th><th>Sales</th><th>Change</th></tr>';
- AR.forEach((x,i)=>{const tr=document.createElement('tr');const c=i?chg(x.rev,AR[i-1].rev):'-';[x.k,x.slots,fm(x.rev),c].forEach((v,j)=>{const td=document.createElement('td');td.textContent=v;if(j==3&&i)td.style.color=cc(x.rev,AR[i-1].rev);tr.append(td)});tb.append(tr)});
- const tr=document.createElement('tr');['TOTAL',d.cur.slots,fm(d.cur.rev),''].forEach(v=>{const td=document.createElement('td');td.textContent=v;td.style.fontWeight='700';tr.append(td)});tb.append(tr);
- $('#cs').textContent=d.courts.length?d.courts.map(c=>'Court '+c.court+': '+fm(c.rev)+' ('+c.slots+' hrs)').join('     |     '):'No confirmed sales in this date range.'}
+ AR.forEach((x,i)=>{const tr=row(tb,[x.k,x.slots,fm(x.rev),i?chg(x.rev,AR[i-1].rev):'-']);if(i)tr.children[3].style.color=cc(x.rev,AR[i-1].rev)});
+ const tr=row(tb,['TOTAL',d.cur.slots,fm(d.cur.rev),'']);[...tr.children].forEach(c=>c.style.fontWeight='700')}
 document.querySelectorAll('#qk button').forEach(b=>b.onclick=()=>rng(b.dataset.q));
 document.querySelectorAll('#by button').forEach(b=>b.onclick=()=>{by=b.dataset.by;document.querySelectorAll('#by button').forEach(x=>x.classList.toggle('g',x!=b));loadS()});
 $('#sf').onchange=$('#st').onchange=loadS;
@@ -96,40 +163,33 @@ $('#xl').onclick=()=>{if(!SD)return;if(!window.XLSX){toast('Excel tool did not l
  SD.rows.forEach(r=>s2.push(['PG-'+(1000+r.g),r.date,r.hour+':00','Court '+r.court,r.name,r.phone,r.ref,r.price]));
  XLSX.utils.book_append_sheet(w,XLSX.utils.aoa_to_sheet(s1),'Sales summary');XLSX.utils.book_append_sheet(w,XLSX.utils.aoa_to_sheet(s2),'Bookings');
  XLSX.writeFile(w,'picklego-sales-'+f+'_to_'+t+'.xlsx')};
-let SS=null;
-async function loadT(){const d=$('#td').value;if(!d||!SS)return;const r=await api('admin/today?date='+d);if(!r.ok){toast('Could not load the schedule.');return}const L=await r.json();
- const t=$('#tbl');t.innerHTML='';const hr=document.createElement('tr');['Time',SS.court1,SS.court2].forEach(v=>{const th=document.createElement('th');th.textContent=v;hr.append(th)});t.append(hr);
- for(let h=+SS.open;h<+SS.close;h++){const tr=document.createElement('tr'),a=document.createElement('td');a.textContent=h+':00 - '+(h+1)+':00';tr.append(a);
-  [1,2].forEach(c=>{const td=document.createElement('td'),b=L.find(x=>x.court==c&&x.hour==h);td.style.whiteSpace='normal';
-   if(b){td.textContent=b.name+' ('+b.phone+') - '+b.status;td.style.color=b.status=='confirmed'?'#4ade80':'#ffb84d'}else{td.textContent='open';td.style.color='#555'}tr.append(td)});t.append(tr)}
- const cf=L.filter(x=>x.status=='confirmed'),pd=L.filter(x=>x.status=='pending');
- $('#tsum').textContent='Confirmed: '+cf.length+' hour(s), '+fm(cf.reduce((s,x)=>s+x.price,0))+'     |     Pending: '+pd.length+' hour(s)'}
-const sh=n=>{const d=new Date($('#td').value+'T00:00');d.setDate(d.getDate()+n);$('#td').value=LD(d);loadT()};
-$('#tp').onclick=()=>sh(-1);$('#tn').onclick=()=>sh(1);$('#tt').onclick=()=>{$('#td').value=LD(new Date());loadT()};$('#td').onchange=loadT;
+// ---------- Promotions ----------
 async function loadP(){const r=await api('admin/promos');if(!r.ok){toast('Promotions are not ready yet. Ask the developer to finish the setup step.');return}
  const L=await r.json(),t=$('#prt');t.innerHTML='<tr><th>Name</th><th>Court</th><th>Dates</th><th>Hours</th><th>Rate</th><th>Status</th><th></th></tr>';
- L.forEach(x=>{const tr=document.createElement('tr');[x.name,x.court?'Court '+x.court:'Both courts',x.date_from+' to '+x.date_to,x.h_from+':00 - '+x.h_to+':00','PHP '+x.rate,x.active?'Active':'Paused'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});
-  const a=document.createElement('td');[[x.active?'Pause':'Resume',()=>api('admin/promo-set',{id:x.id,active:!x.active})],['Delete',async()=>{if(confirm('Delete this promo?'))await api('admin/promo-set',{id:x.id,del:1})}]].forEach(([n,f],i)=>{const b=document.createElement('button');b.className='sm'+(i?' x':'');b.textContent=n;b.onclick=async()=>{await f();loadP()};a.append(b)});tr.append(a);t.append(tr)});
- if(!L.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.textContent='No promos yet.';td.style.color='#999';tr.append(td);t.append(tr)}}
+ L.forEach(x=>{const tr=row(t,[x.name,x.court?'Court '+x.court:'Both courts',x.date_from+' to '+x.date_to,x.h_from+':00 - '+x.h_to+':00','PHP '+x.rate,x.active?'Active':'Paused']),a=el('td');
+  [[x.active?'Pause':'Resume',()=>api('admin/promo-set',{id:x.id,active:!x.active})],['Delete',async()=>{if(confirm('Delete this promo?'))await api('admin/promo-set',{id:x.id,del:1})}]].forEach(([n,f],i)=>{const b=el('button',n);b.className='sm'+(i?' x':'');b.onclick=async()=>{await f();loadP()};a.append(b)});tr.append(a)});
+ if(!L.length){const tr=el('tr'),td=el('td','No promos yet.','color:#8b97ad');td.colSpan=7;tr.append(td);t.append(tr)}}
 $('#pr_go').onclick=async()=>{const r=await api('admin/promo',{name:$('#pr_n').value,court:$('#pr_c').value,date_from:$('#pr_f').value,date_to:$('#pr_t').value,h_from:$('#pr_hf').value,h_to:$('#pr_ht').value,rate:$('#pr_r').value});
  const j=await r.json();if(!r.ok){toast(j.error||'Error');return}['n','f','t','hf','ht','r'].forEach(k=>$('#pr_'+k).value='');toast('Promo created!',true);loadP()};
-function view(v){['pb','pt','pl','pm','ps'].forEach(i=>$('#'+i).classList.toggle('hide',i!=v));if(v=='pl')initS();if(v=='pm')loadP();if(v=='pt'){if(!$('#td').value)$('#td').value=LD(new Date());loadT()}document.querySelectorAll('#nv button').forEach(b=>b.classList.toggle('g',b.dataset.v!=v))}
-document.querySelectorAll('#nv button').forEach(b=>b.onclick=()=>view(b.dataset.v));
-async function init(){
- if(!await loadB())return;
- $('#lg').classList.add('hide');$('#ad').classList.remove('hide');view('pb');
- const S=await (await api('settings')).json();SS=S;$('#fm').innerHTML='';
- F.forEach(([k,t,ta])=>{const l=document.createElement('label');l.textContent=t;const e=document.createElement(ta?'textarea':'input');if(ta)e.rows=5;e.id='f_'+k;e.value=S[k];$('#fm').append(l,e)});
- const al=document.createElement('label');al.textContent='Amenities (tick what the venue has)';$('#fm').append(al);
- const ad=document.createElement('div');ad.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;margin:6px 0';
- AM.forEach(([k,n])=>{const l=document.createElement('label');l.style.color='#eee';const c=document.createElement('input');c.type='checkbox';c.id='a_'+k;c.style.cssText='width:auto;margin:0 6px 0 0';c.checked=(S.amenities||'').split(',').includes(k);l.append(c,n);ad.append(l)});$('#fm').append(ad)}
-function toast(t,ok){const e=$('#toast');e.textContent=t;e.style.background=ok?'#4ade80':'#ff6b6b';e.classList.remove('hide');clearTimeout(window.tt);window.tt=setTimeout(()=>e.classList.add('hide'),3500)}
+// ---------- Venue settings ----------
+const AM=[['parking','Parking'],['wifi','WiFi'],['shower','Shower'],['locker','Locker'],['proshop','Pro Shop'],['cafe','Cafe'],['aircon','Air Conditioning'],['accessible','Wheelchair Accessible'],['rental','Equipment Rental'],['coaching','Coaching']];
+const F=[['name','Venue name'],['tagline','Tagline'],['about','About (text)',1],['contact','Contact details (phone, address, links)',1],['mapq','Map pin: latitude,longitude (right-click the spot in Google Maps and copy the numbers) or an address'],['terms','Terms & conditions',1],['payment','Payment instructions (e.g. GCash name and number)',1],['open','Opening hour (24h, e.g. 6)'],['close','Closing hour (24h, e.g. 23)'],['peakStart','Peak starts at hour (24h, e.g. 17)'],['offRate','Regular rate per hour (PHP)'],['peakRate','Peak rate per hour (PHP)'],['court1','Court 1 name'],['court2','Court 2 name']];
+$('#sv').onclick=async()=>{const b={};F.forEach(([k])=>b[k]=$('#f_'+k).value);b.amenities=AM.filter(([k])=>$('#a_'+k).checked).map(([k])=>k).join(',');const r=await api('admin/settings',b);$('#so').textContent=r.ok?'Saved!':'Error saving';if(r.ok)SS={...SS,...b}};
+// ---------- Navigation, login ----------
+const V=['pd','pb','pt','pl','pm','ps'];
+function view(v){V.forEach(i=>$('#'+i).classList.toggle('hide',i!=v));document.querySelectorAll('#nv [data-v]').forEach(b=>b.classList.toggle('g',b.dataset.v!=v));
+ if(v=='pd')loadD();if(v=='pb'){segSync();loadB()}if(v=='pt'){if(!$('#td').value)$('#td').value=LD(new Date());loadT()}if(v=='pl')initS();if(v=='pm')loadP()}
+document.querySelectorAll('#nv [data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>view(b.dataset.go));
+async function init(){const r=await api('admin/ping');if(!r.ok)return;$('#lg').classList.add('hide');$('#ad').classList.remove('hide');
+ const S=await (await api('settings')).json();SS=S;const fm2=$('#fm');fm2.innerHTML='';
+ F.forEach(([k,t,ta])=>{const l=el('label',t),e=document.createElement(ta?'textarea':'input');if(ta)e.rows=5;e.id='f_'+k;e.value=S[k];fm2.append(l,e)});
+ fm2.append(el('label','Amenities (tick what the venue has)'));const ad=el('div',null,'display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;margin:6px 0');
+ AM.forEach(([k,n])=>{const l=el('label',null,'color:#eee'),c=document.createElement('input');c.type='checkbox';c.id='a_'+k;c.style.cssText='width:auto;margin:0 6px 0 0';c.checked=(S.amenities||'').split(',').includes(k);l.append(c,n);ad.append(l)});fm2.append(ad);
+ view('pd')}
 $('#li').onclick=async()=>{if(!$('#pw').value){toast('Please type your password.');return}
- const r=await api('login',{password:$('#pw').value});
- if(r.ok){$('#pw').value='';init()}else{toast('Wrong password. Please try again.');$('#pw').focus();$('#pw').select()}};
+ const r=await api('login',{password:$('#pw').value});if(r.ok){$('#pw').value='';init()}else{toast('Wrong password. Please try again.');$('#pw').focus();$('#pw').select()}};
 $('#pw').onkeydown=e=>{if(e.key=='Enter')$('#li').click()};
 $('#ey').onclick=()=>{const t=$('#pw'),show=t.type=='password';t.type=show?'text':'password';$('#sl').classList.toggle('hide',!show)};
 $('#lo').onclick=async()=>{await api('logout',{});location.reload()};
-$('#sv').onclick=async()=>{const b={};F.forEach(([k])=>b[k]=$('#f_'+k).value);b.amenities=AM.filter(([k])=>$('#a_'+k).checked).map(([k])=>k).join(',');const r=await api('admin/settings',b);$('#so').textContent=r.ok?'Saved!':'Error saving'};
 init();
 </script></main></body></html>
